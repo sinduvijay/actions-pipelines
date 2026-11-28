@@ -1,0 +1,14 @@
+name: mainpipeline
+on: [ push , pull_request]
+jobs:
+  job: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: first step
+        uses: actions/setup-python@v5
+        with:
+          cache: pip
+      - name: second step
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: python3 -m pytest
